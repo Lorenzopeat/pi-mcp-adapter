@@ -198,3 +198,21 @@ The full reference lives in `docs/`:
 | [MCP scripting](https://github.com/nicobailon/pi-mcp-adapter/blob/main/docs/scripting.md) | Semantic tool search, and scripting MCP calls with Pi's `codemode`. |
 | [Prompts, elicitation, and MCP UI](https://github.com/nicobailon/pi-mcp-adapter/blob/main/docs/prompts-and-ui.md) | MCP prompts as slash commands, servers asking for input, and interactive MCP UI windows. |
 | [Extension API, plugins, and SDK](https://github.com/nicobailon/pi-mcp-adapter/blob/main/docs/extension-api.md) | Agent Plugins, Claude plugin bundles, Pi package manifests, runtime registration and tool calls, `createMcpAdapter`, host-managed embedding, and status events. |
+
+
+## Logging
+
+pi-mcp-adapter uses SLF4J with Logback (JSON format in production).
+
+### Log Levels
+| Level | When |
+|-------|------|
+| ERROR | Unrecoverable failures |
+| WARN | Recoverable issues, degraded perf |
+| INFO | Key lifecycle events |
+| DEBUG | Developer diagnostic |
+| TRACE | Low-level details (avoid in prod) |
+
+### Correlation ID
+Every request carries `X-Request-ID` — propagates through logs via MDC.
+Log format: `2026-01-15 10:30:00 INFO  [req-a1b2] com.example.Service - Processed item id=42`
