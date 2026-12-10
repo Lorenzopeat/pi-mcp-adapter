@@ -230,3 +230,21 @@ Log format: `2026-01-15 10:30:00 INFO  [req-a1b2] com.example.Service - Processe
 | **Controller** | HTTP endpoint handler |
 | **Persistence** | Database/storage concerns |
 | **Projection** | Optimized read model for specific queries |
+
+
+## Quick Start
+
+Get pi-mcp-adapter up and running in under 5 minutes:
+
+```bash
+# Clone
+git clone https://github.com/Lorenzopeat/pi-mcp-adapter.git && cd pi-mcp-adapter
+
+# Build
+./mvnw package -DskipTests
+
+# Run
+java -jar target/pi-mcp-adapter.jar
+```
+
+Open http://localhost:8080 in your browser. Done!
