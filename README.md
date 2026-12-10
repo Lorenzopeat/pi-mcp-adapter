@@ -216,3 +216,17 @@ pi-mcp-adapter uses SLF4J with Logback (JSON format in production).
 ### Correlation ID
 Every request carries `X-Request-ID` — propagates through logs via MDC.
 Log format: `2026-01-15 10:30:00 INFO  [req-a1b2] com.example.Service - Processed item id=42`
+
+
+## Glossary
+
+| Term | Definition |
+|------|------------|
+| **Aggregate** | Cluster of domain entities treated as one unit |
+| **Repository** | Data access abstraction — Spring Data interface |
+| **DTO** | Data Transfer Object — shape for API I/O |
+| **Entity** | Persistent domain object (JPA `@Entity`) |
+| **Service** | Business logic layer |
+| **Controller** | HTTP endpoint handler |
+| **Persistence** | Database/storage concerns |
+| **Projection** | Optimized read model for specific queries |
